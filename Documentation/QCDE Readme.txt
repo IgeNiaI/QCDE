@@ -522,3 +522,4 @@ If you have questions or suggestions, you can find us in the following links:
 Official Discord: https://discord.gg/u4ptaMk
 Official Download site: https://qcde.net/
 Official ModDB page: https://www.moddb.com/mods/quake-champions-doom-edition
+Official Flathub page: https://flathub.org/en/apps/net.qcde.QCDE
