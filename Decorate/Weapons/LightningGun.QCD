@@ -30,14 +30,14 @@ Actor LightningGunPickup : QCWeaponPickup 15606
 	Spawn:
 		TNT1 A 1
 		WPN6 Y 35 A_JumpIf(ACS_NamedExecuteWithResult("MultiplayerCheck",0,0,0,0) == 2,"DMSpawn")
-		Goto SpawnIdle
+		Goto PickupIdle
 	DMSpawn:
 		"####" "#" 0 A_ChangeFlag("DROPPED", 0)
 		WPN6 Z 0 ACS_NamedExecuteWithResult("QCDE_WeaponSpawned",18,args[4],args[3])
 		WPN6 Z 0 A_SetArg(3, 1)
 		WPN6 Z -1 Bright A_SetArg(4, 0)
 		Stop
-	SpawnIdle:
+	PickupIdle:
 		WPN6 Y 0 ACS_NamedExecuteWithResult("QCDE_WeaponSpawned",17,args[4],args[3])
 		WPN6 Y 0 A_SetArg(3, 1)
 		WPN6 Y -1 A_SetArg(4, 0)
@@ -103,11 +103,11 @@ Actor QCLightningGun : QCWeapon
 	{
 	Spawn:
 		WPN6 Y 35 NoDelay A_JumpIf(ACS_NamedExecuteWithResult("MultiplayerCheck",0,0,0,0) == 2,"DMSpawn")
-		Goto SpawnIdle
+		Goto PickupIdle
 	DMSpawn:
 		WPN6 ZZZZZZZZZZZZZZZ 35 Bright
 		Stop
-	SpawnIdle:
+	PickupIdle:
 		WPN6 Y -1
 		Wait
 

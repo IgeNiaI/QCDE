@@ -28,14 +28,14 @@ Actor BFGPickup : QCWeaponPickup 15608
 		QCC8 A 1
 		WPN8 Y 0 ACS_NamedExecuteWithResult("QCDE_RemoveIfNoBfg")
 		WPN8 Y 35 A_JumpIf(ACS_NamedExecuteWithResult("MultiplayerCheck",0,0,0,0) == 2,"DMSpawn")
-		Goto Idle
+		Goto PickupIdle
 	DMSpawn:
 		WPN8 Z 0 A_ChangeFlag("DROPPED", false)
 		WPN8 Z 0 ACS_NamedExecuteWithResult("QCDE_WeaponSpawned",22,args[4],args[3])
 		WPN8 Z 0 A_SetArg(3, 1)
 		WPN8 Z -1 Bright A_SetArg(4, 0)
 		Stop
-	Idle:
+	PickupIdle:
 		WPN8 Y 0 ACS_NamedExecuteWithResult("QCDE_WeaponSpawned",21,args[4],args[3])
 		WPN8 Y 0 A_SetArg(3, 1)
 		WPN8 Y -1 A_SetArg(4, 0)
@@ -99,12 +99,12 @@ Actor QCBFG : QCWeapon
 	{
 	Spawn:
 		WPN8 Y 35 NoDelay A_JumpIf(ACS_NamedExecuteWithResult("MultiplayerCheck",0,0,0,0) == 2,"DMSpawn")
-		Goto SpawnIdle
+		Goto PickupIdle
 	DMSpawn:
 		WPN8 Z 0 ACS_NamedExecuteAlways("QCDE_RemoveIfNoBfg")
 		WPN8 ZZZZZZZZZZZZZZZ 35 Bright
 		Stop
-	SpawnIdle:
+	PickupIdle:
 		WPN8 Y -1
 		Wait
 

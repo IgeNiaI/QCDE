@@ -26,14 +26,14 @@ Actor RocketLauncherPickup : QCWeaponPickup 15605
 	{
 	Spawn:
 		WPN5 Y 35 NoDelay A_JumpIf(ACS_NamedExecuteWithResult("MultiplayerCheck",0,0,0,0) == 2,"DMSpawn")
-		Goto SpawnIdle
+		Goto PickupIdle
 	DMSpawn:
 		"####" "#" 0 A_ChangeFlag("DROPPED", 0)
 		WPN5 Z 0 ACS_NamedExecuteWithResult("QCDE_WeaponSpawned",16,args[4],args[3])
 		WPN5 Z 0 A_SetArg(3, 1)
 		WPN5 Z -1 Bright A_SetArg(4, 0)
 		Stop
-	SpawnIdle:
+	PickupIdle:
 		WPN5 Y 0 ACS_NamedExecuteWithResult("QCDE_WeaponSpawned",15,args[4],args[3])
 		WPN5 Y 0 A_SetArg(3, 1)
 		WPN5 Y -1 A_SetArg(4, 0)
@@ -99,11 +99,11 @@ Actor QCRocketLauncher : QCWeapon
 	Spawn:
 		TNT1 A 1
 		WPN5 Y 35 A_JumpIf(ACS_NamedExecuteWithResult("MultiplayerCheck",0,0,0,0) == 2,"DMSpawn")
-		Goto SpawnIdle
+		Goto PickupIdle
 	DMSpawn:
 		WPN5 ZZZZZZZZZZZZZZZ 35 Bright
 		Stop
-	SpawnIdle:
+	PickupIdle:
 		WPN5 Y -1
 		Wait
 

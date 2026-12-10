@@ -28,14 +28,14 @@ Actor TriboltPickup : QCWeaponPickup 15604
 	{
 	Spawn:
 		WPNE Y 35 NoDelay A_JumpIf(ACS_NamedExecuteWithResult("MultiplayerCheck",0,0,0,0) == 2,"DMSpawn")
-		Goto Idle
+		Goto PickupIdle
 	DMSpawn:
 		"####" "#" 0 A_ChangeFlag("DROPPED", 0)
 		WPNE Z 0 ACS_NamedExecuteWithResult("QCDE_WeaponSpawned",14,args[4],args[3])
 		WPNE Z 0 A_SetArg(3, 1)
 		WPNE Z -1 Bright A_SetArg(4, 0)
 		Stop
-	Idle:
+	PickupIdle:
 		WPNE Y 0 ACS_NamedExecuteWithResult("QCDE_WeaponSpawned",13,args[4],args[3])
 		WPNE Y 0 A_SetArg(3, 1)
 		WPNE Y -1 A_SetArg(4, 0)
@@ -101,11 +101,11 @@ Actor QCTribolt : QCWeapon
 	Spawn:
 		TNT1 A 1
 		WPNE Y 35 A_JumpIf(ACS_NamedExecuteWithResult("MultiplayerCheck",0,0,0,0) == 2,"DMSpawn")
-		Goto Idle
+		Goto PickupIdle
 	DMSpawn:
 		WPNE ZZZZZZZZZZZZZZZ 35 Bright
 		Stop
-	Idle:
+	PickupIdle:
 		WPNE Y -1
 		Wait
 

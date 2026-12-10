@@ -26,7 +26,7 @@ Actor ShotgunPickup : QCWeaponPickup 15601
 	Spawn:
 		WPN3 Y 35 NoDelay A_JumpIf(ACS_NamedExecuteWithResult("MultiplayerCheck",0,0,0,0) == 2,"DMSpawn")
 		WPN3 Y 35 A_CheckFlag("DROPPED", "BecomeWeaponItself")
-		Goto Idle
+		Goto PickupIdle
 	DMSpawn:
 		"####" "#" 0 A_ChangeFlag("DROPPED", 0)
 		TNT1 A 0 A_Jump(256,"BeHourglass","BeBackpack","BeWeapon")
@@ -52,11 +52,11 @@ Actor ShotgunPickup : QCWeaponPickup 15601
 
 	BecomeWeaponItself:
 		TNT1 A 0 A_SpawnItemEx("QCShotgun")
-		TNT1 A 0 A_JumpIf(true, "End") Goto Idle // <-- this is to fool client-side predictor
+		TNT1 A 0 A_JumpIf(true, "End") Goto PickupIdle // <-- this is to fool client-side predictor
 	End:TNT1 A 0
 		Stop
 
-	Idle:
+	PickupIdle:
 		WPN3 Y 0 ACS_NamedExecuteWithResult("QCDE_WeaponSpawned",3,args[4])
 		WPN3 Y -1 A_SetArg(4, 0)
 		Wait
@@ -108,12 +108,12 @@ Actor QCShotgun : QCWeapon
 	Spawn:
 		TNT1 A 1
 		WPN3 Y 35 A_JumpIf(ACS_NamedExecuteWithResult("MultiplayerCheck",0,0,0,0) == 2,"DMSpawn")
-		Goto Idle
+		Goto PickupIdle
 	DMSpawn:
 		WPN3 Z 0 Bright A_ChangeFlag("NOBLOCKMAP",1)	//in DM, if a player drops this weapon, cant be picked
 		TNT1 Z 3	//and disappears
 		Stop
-	Idle:
+	PickupIdle:
 		WPN3 Y -1
 		Wait
 
