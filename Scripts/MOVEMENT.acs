@@ -3,6 +3,8 @@
 #include "AACS.acs"
 #import "QCDE.bcs"
 
+#define FREEMAN_DODGE_COOLDOWN 35
+
 Script "QCDE_GetMovementType" (void)
 {
 	SetResultValue("Quake");
@@ -107,12 +109,19 @@ Script "QCDE_ConfigureMovement" (void)
 		SetActorProperty(0, APROP_User4Jump, true);
 		SetActorProperty(0, APROP_SecondJumpXY, 10.0);
 		SetActorProperty(0, APROP_SecondJumpZ, 1);
-		SetActorProperty(0, APROP_SecondJumpDelay, 35);
 		SetActorProperty(0, APROP_SecondJumpAmount, 1);
 		if (GetCVar("cooperative"))
+		{
+			SetActorProperty(0, APROP_SecondJumpDelay, FREEMAN_DODGE_COOLDOWN);
 			SetActorProperty(0, APROP_VelocityCap, 0.0);
+		}
 		else
+		{
+			// The extra tic marks a fresh dodge. The movement hook consumes it immediately.
+			SetActorProperty(0, APROP_SecondJumpDelay, FREEMAN_DODGE_COOLDOWN + 1);
 			SetActorProperty(0, APROP_VelocityCap, FixedMul(25.0, sv_PlayerSpeed));
+			SetActionScript(0, 0, "QCDE_LimitFreemanDodgeSpeed");
+		}
 		SetActorProperty(0, APROP_CpmAirControl, true);
 		SetActorProperty(0, APROP_CpmMaxForwardAngleRad, 0.0);
 		SetActorProperty(0, APROP_CpmAirAcceleration, 37.0);
@@ -216,6 +225,28 @@ Script "QCDE_ConfigureMovement" (void)
 		SetActionScript(0, BT_CROUCH, "QCDE_Orbb_Bounce");
 	}
 	// ^ insert more classes here if needed
+}
+
+Script "QCDE_LimitFreemanDodgeSpeed" (void)
+{
+	if (GetActorProperty(0, APROP_SecondJumpTics) != FREEMAN_DODGE_COOLDOWN + 1 ||
+		GetActorProperty(0, APROP_SecondJumpsRemaining) != 0)
+		terminate;
+
+	// This runs after the engine applies the dodge, including during client prediction.
+	SetNetworkReplicationFlags(NETREP_SKIPOWNER);
+	SetActorProperty(0, APROP_SecondJumpTics, FREEMAN_DODGE_COOLDOWN);
+	SetNetworkReplicationFlags(0);
+
+	int cap = GetActorProperty(0, APROP_VelocityCap);
+	int vx = GetActorVelX(0);
+	int vy = GetActorVelY(0);
+	int speed = VectorLength(vx, vy);
+	if (cap > 0 && speed > cap)
+	{
+		int scale = FixedDiv(cap, speed);
+		SetActorVelocity(0, FixedMul(vx, scale) - vx, FixedMul(vy, scale) - vy, 0, true, false);
+	}
 }
 
 Script "QCDE_ConfigureMovement_UT" (void)
