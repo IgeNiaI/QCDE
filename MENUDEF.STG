@@ -1829,7 +1829,14 @@ FreeformMenu "QCDE_OptionsSound"
 		Anchor	left, center		Font				SmallFont		SelectedForeground	OP21028A, 119, 14
 		Padding	3, 1				SelectedFontColor	Gray
 	}
-	
+	Command {
+		EnableCVar	cl_fragBeep, 1, 10
+		Pos		75, 100				Text "Play"				Background			BV14028
+		Size	70, 14				Font SmallFont			SelectedBackground	BV14028S
+		Anchor	center, center		FontColor Tan			Command "qcde_previewsound QC/UI/FragBeep $cl_fragBeep"
+		Padding	0, 0				SelectedFontColor Tan
+	}
+
 	Label {
 		Pos 	-85, 121			Font 		SmallFont
 		Anchor  right, center		FontColor   DarkGray
@@ -1840,6 +1847,13 @@ FreeformMenu "QCDE_OptionsSound"
 		Size	105, 14				Values				HitBeep			SelectedBackground	OP21028S
 		Anchor	left, center		Font				SmallFont		SelectedForeground	OP21028A, 119, 14
 		Padding	3, 1				SelectedFontColor	Gray
+	}
+	Command {
+		EnableCVar	cl_hitBeep, 1, 4
+		Pos		75, 120				Text "Play"				Background			BV14028
+		Size	70, 14				Font SmallFont			SelectedBackground	BV14028S
+		Anchor	center, center		FontColor Tan			Command "qcde_previewsound QC/UI/HitBeepMid $cl_hitBeep"
+		Padding	0, 0				SelectedFontColor Tan
 	}
 
 	Label {
